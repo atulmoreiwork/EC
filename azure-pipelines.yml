@@ -17,29 +17,34 @@ steps:
     packageType: 'sdk'
     version: '8.x'
 
-- task: DotNetCoreCLI@2
-  displayName: 'Restore'
-  inputs:
-    command: 'restore'
-    projects: '**/*.sln'
+- script: |
+    echo "Repository structure:"
+    find . -maxdepth 4 -type f | sort
+  displayName: 'Check Repository'
 
 - task: DotNetCoreCLI@2
-  displayName: 'Build'
+  displayName: 'Restore EC API'
+  inputs:
+    command: 'restore'
+    projects: 'src/EC.API/EC.API.csproj'
+
+- task: DotNetCoreCLI@2
+  displayName: 'Build EC API'
   inputs:
     command: 'build'
-    projects: '**/*.sln'
+    projects: 'src/EC.API/EC.API.csproj'
     arguments: '--configuration $(buildConfiguration) --no-restore'
 
 - task: DotNetCoreCLI@2
   displayName: 'Run Tests'
   inputs:
     command: 'test'
-    projects: '**/*Tests/*.csproj'
+    projects: 'tests/**/*.csproj'
     arguments: '--configuration $(buildConfiguration) --no-build'
     publishTestResults: true
 
 - task: DotNetCoreCLI@2
-  displayName: 'Publish API'
+  displayName: 'Publish EC API'
   inputs:
     command: 'publish'
     projects: 'src/EC.API/EC.API.csproj'
