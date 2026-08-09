@@ -12,15 +12,18 @@ variables:
 steps:
 
 - task: UseDotNet@2
-  displayName: 'Install .NET 8 SDK'
+  displayName: 'Install .NET 10 SDK'
   inputs:
     packageType: 'sdk'
-    version: '8.x'
+    version: '10.x'
 
 - script: |
+    echo "Installed .NET SDK:"
+    dotnet --version
+
     echo "Repository structure:"
     find . -maxdepth 4 -type f | sort
-  displayName: 'Check Repository'
+  displayName: 'Check Environment'
 
 - task: DotNetCoreCLI@2
   displayName: 'Restore EC API'
