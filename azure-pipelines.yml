@@ -54,8 +54,11 @@ steps:
     arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)/api'
     zipAfterPublish: true
 
-- task: PublishBuildArtifacts@1
-  displayName: 'Publish API Artifact'
+- task: AzureWebApp@1
+  displayName: 'Deploy EC API to Azure App Service'
   inputs:
-    pathToPublish: '$(Build.ArtifactStagingDirectory)/api'
-    artifactName: 'ec-api'
+    azureSubscription: 'EC-Azure-Dev'
+    appType: 'webAppLinux'
+    appName: 'ec-api-dev'
+    package: '$(Build.ArtifactStagingDirectory)/api/*.zip'
+    deploymentMethod: 'zipDeploy'
